@@ -9,7 +9,7 @@ it always said something else.
 
 ## Where we are
 
-**Release candidate: `v0.13.0-beta.1`.** day declares, reads,
+**Published: `v0.13.0-beta.1` (2026-08-18).** day declares, reads,
 assesses and records: verbs, slash commands, three hooks, a status line, and
 three substrates (kan; git read-only; project-declared commands). The
 v0.7 line delivered honest reads (`beta.2`) and declared vocabularies
@@ -23,7 +23,7 @@ routing, structured command probes, and legible configuration. `v0.12.2`
 removes the bootstrap runtime, adds portable install guidance, isolates the
 behaviour-diff gate, and consumes per-subject trust evidence.
 
-The v0.13 candidate is the workflow-ergonomics package: #93, #143, #152,
+The v0.13 release is the workflow-ergonomics package: #93, #143, #152,
 #193, #195, and #204. It distinguishes post-compaction reorientation, keeps
 the newest projected practice, preserves immutable handoff measurement scopes,
 lists visible handoff streams honestly, and adds explicit acquired-input and
@@ -33,20 +33,32 @@ workflows from two honest-producer observational protocols. The latter retain
 real-harness evidence without becoming source gates or pretending to be a
 generic RFC 1 certificate.
 
+**The first v0.13 tag attempt published nothing.** Its release job reran the
+full suite in a tag-only environment without the pinned kan reader and GitHub
+authority that candidate CI supplied, while the tag itself made the provisional
+changelog date invalid. The suite stopped before `cargo publish` or GitHub
+Release creation. Recovery PR #236 made the release workflow self-contained,
+recorded the actual date, and added a causal regression test before the tag was
+recreated at `a220c01`. The lesson is narrower than “CI was green”: a release
+workflow that independently qualifies an artifact must independently acquire
+every capability that qualification reads.
+
 ### Planning horizon
 
-The near-term priority is **access before expansion**: make installation,
-first use, output, and recovery paths obvious enough that a person who did not
-author day can use it successfully. The medium-term sequence is:
+The near-term priority remains **access before expansion**. Close the v0.13
+lifecycle, amend RFC 0 before retiring the repository-validation shims
+(#222 then #221), and dispose of the bounded residual adoption defects before
+starting feature work. The product sequence after that is:
 
-1. **Adoption and access** — close active correctness defects on ordinary
-   install, worktree, hook, output, and handoff paths; keep onboarding short.
-2. **Workflow ergonomics** — make active streams, human interventions,
-   review atoms, and session identities first-class and inspectable.
-3. **Transportable vocabularies** — finish packs only after the adoption path
-   they transport is dependable, with fresh-project degraded modes tested.
-4. **Legibility at the v1.0 bar** — validate the record with a non-author on a
-   third project, then address cross-design and cross-frame reconciliation.
+1. **Retrieval and progressive disclosure** — build #234 against #219's
+   measured handoff pressure without making similarity a semantic oracle.
+2. **Declared preferences and adherence** — treat #198/#194/#88/#82 as one
+   family over the configuration substrate already shipped.
+3. **Transportable vocabularies** — resume #73/#109 only after the adoption
+   path they transport is dependable; #230 owns execution-binding transport.
+4. **The explicit RFC 1 and v1.0 lane** — advance #227–#233 without hiding it
+   inside the v0.14 product gate, then validate the record with a non-author on
+   a third project.
 
 GitHub milestones carry the live issue assignments. This document explains
 the dependency order and deliberately avoids duplicating issue counts.
