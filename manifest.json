@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "candidate_sha": "a220c01d518a8ebba665f9e4f20456c06149f721",
+  "stream_subject": "agents/handoff/main",
+  "kan_authors": [
+    "did:key:zDnaegvVMGpusSknpdtH4TV78xzUQFvnpmCXw1KmmgV1yhkwn"
+  ]
+}
