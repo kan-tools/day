@@ -57,6 +57,9 @@ fn askme_trial_retains_raw_observations_without_claiming_a_grade() {
     assert!(runner.contains("raw_events"));
     assert!(runner.contains("kan-before.json") && runner.contains("kan-after.json"));
     assert!(runner.contains("producer_assumption"));
+    assert!(workflow.contains("OPENROUTER_API_KEY"));
+    assert!(workflow.contains("model_provider = \"openrouter\""));
+    assert!(workflow.contains("wire_api = \"responses\""));
     assert!(!workflow.contains("grade-askme-v013"));
     assert!(!runner.contains("/opt/") && !runner.contains("sudo"));
 }
@@ -72,6 +75,9 @@ fn reconstruction_is_a_post_merge_observation_not_an_attestation() {
     assert!(!workflow.contains("grade-reconstruction-v013"));
     assert!(runner.contains("observational-trial"));
     assert!(runner.contains("honest-producer"));
+    assert!(workflow.contains("OPENROUTER_API_KEY"));
+    assert!(workflow.contains("model_provider = \"openrouter\""));
+    assert!(workflow.contains("wire_api = \"responses\""));
     assert!(!runner.contains("/opt/") && !runner.contains("removal"));
     assert_eq!(protocol["authoritative"], false);
     assert_eq!(protocol["lifecycle"], "post-merge");

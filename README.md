@@ -180,12 +180,13 @@ verification, version compatibility, worktrees, and common recovery paths.
 
 ## Status
 
-Early. **v0.13.0-beta.1 is a candidate.** It makes active work more economical
-to recover: visible handoff streams have one honest bulk-read inventory,
-handoff measurements retain executable immutable scopes, and compaction gets a
-distinct reorientation path. `/askme`, acquired-input records, and intervention
-records preserve explicit consent and provenance without retaining transcripts.
-The candidate contract, real-harness protocol, reconstruction controls, and
+Early. **v0.13.0-beta.1 was published on 2026-08-18.** It makes active work
+more economical to recover: visible handoff streams have one honest bulk-read
+inventory, handoff measurements retain executable immutable scopes, and
+compaction gets a distinct reorientation path. `/askme`, acquired-input records,
+and intervention records preserve explicit consent and provenance without
+retaining transcripts.
+The release contract, real-harness protocol, reconstruction controls, and
 publication dependencies are repository-owned under `.release/`; passing
 feature tests alone is not presented as a release verdict.
 

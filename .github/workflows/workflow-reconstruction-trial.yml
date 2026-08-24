@@ -15,6 +15,14 @@ on:
         description: Exact Codex model used by the fresh wakeup
         required: true
         type: string
+      provider:
+        description: API provider used by the pinned Codex harness
+        required: true
+        default: openai
+        type: choice
+        options:
+          - openai
+          - openrouter
       manifest_path:
         description: Reconstruction manifest path within the evidence commit
         required: true
@@ -45,13 +53,33 @@ jobs:
       - name: Authenticate the fresh Codex harness
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           set -euo pipefail
           export CODEX_HOME="$RUNNER_TEMP/codex-home"
           mkdir -p "$CODEX_HOME"
-          test -n "$OPENAI_API_KEY"
-          printenv OPENAI_API_KEY | codex login --with-api-key
-          codex login status
+          case "${{ inputs.provider }}" in
+            openai)
+              test -n "$OPENAI_API_KEY"
+              printenv OPENAI_API_KEY | codex login --with-api-key
+              codex login status
+              ;;
+            openrouter)
+              test -n "$OPENROUTER_API_KEY"
+              printf '%s\n' \
+                'model_provider = "openrouter"' \
+                '[model_providers.openrouter]' \
+                'name = "OpenRouter"' \
+                'base_url = "https://openrouter.ai/api/v1"' \
+                'env_key = "OPENROUTER_API_KEY"' \
+                'wire_api = "responses"' \
+                > "$CODEX_HOME/config.toml"
+              ;;
+            *)
+              echo "unsupported provider: ${{ inputs.provider }}" >&2
+              exit 2
+              ;;
+          esac
           echo "CODEX_HOME=$CODEX_HOME" >> "$GITHUB_ENV"
       - name: Install only the candidate wakeup skill
         run: |
@@ -77,6 +105,7 @@ jobs:
       - name: Run a genuinely fresh wakeup with no conversation transcript
         env:
           GH_TOKEN: ${{ github.token }}
+          OPENROUTER_API_KEY: ${{ inputs.provider == 'openrouter' && secrets.OPENROUTER_API_KEY || '' }}
         run: |
           set -euo pipefail
           python3 scripts/run-v013-reconstruction-trial.py \
